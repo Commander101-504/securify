@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Securify</title>
+        <style>
+            * {
+              font-family: "Sono", monospace;
+              font-optical-sizing: auto;
+              font-weight: 400;
+              font-style: normal;
+              font-variation-settings: "MONO" 1;
+            }
+            body {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                background-color: #003E1F;
+                height: 100vh;
+                margin: 0;
+            }
+            #container {
+                width: 50vw;
+                display: flex;
+                flex-flow: column nowrap;
+                gap: 10px;
+                margin-bottom: 20vh;
+            }
+            #passwordRow {
+                display: flex;
+                flex-flow: row nowrap;
+                gap: 10px;
+                align-items: center;
+            }
+            #passwordText {
+                flex: 1;
+                height: 10vh;
+                background-color: #73BA9B;
+                color: #F7F7FF;
+                font-size: 3vh;
+                padding: 10px;
+                border-radius: 10px;
+                display: flex;
+                align-items: center;
+                overflow: hidden;
+                white-space: nowrap;
+            }
+            #copyButton {
+                width: 10vh;
+                height: 10vh;
+                background-color: #B3FFB3;
+                border-radius: 10px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                cursor: pointer;
+                flex-shrink: 0;
+            }
+            #copyButton:hover { background-color: #90ee90; }
+            #optionsList {
+                display: flex;
+                flex-flow: column nowrap;
+                gap: 10px;
+            }
+            .sliderRow {
+                display: flex;
+                flex-flow: row nowrap;
+                align-items: center;
+                gap: 10px;
+                color: #F7F7FF;
+                font-size: 2vh;
+            }
+            .sliderRow input[type="range"] {
+                flex: 1;
+            }
+            .checkRow {
+                display: flex;
+                flex-flow: row nowrap;
+                align-items: center;
+                gap: 10px;
+                color: #F7F7FF;
+                font-size: 2vh;
+                cursor: pointer;
+            }
+            .checkRow input[type="checkbox"] {
+                width: 2vh;
+                height: 2vh;
+                cursor: pointer;
+            }
+            #generateButton {
+                width: 100%;
+                height: 7vh;
+                background-color: #73BA9B;
+                color: #F7F7FF;
+                border: none;
+                border-radius: 10px;
+                font-size: 2.5vh;
+                cursor: pointer;
+            }
+            #generateButton:hover { background-color: #90ee90; }
+        </style>
+    </head>
+    <body>
+        <div id="container">
+            <div id="passwordRow">
+                <div id="passwordText"></div>
+                <div onclick="copyPassword();" id="copyButton">
+                    <svg width="80%" height="80%" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M21 8C21 6.34315 19.6569 5 18 5H10C8.34315 5 7 6.34315 7 8V20C7 21.6569 8.34315 23 10 23H18C19.6569 23 21 21.6569 21 20V8ZM19 8C19 7.44772 18.5523 7 18 7H10C9.44772 7 9 7.44772 9 8V20C9 20.5523 9.44772 21 10 21H18C18.5523 21 19 20.5523 19 20V8Z" fill="#000000"/><path d="M6 3H16C16.5523 3 17 2.55228 17 2C17 1.44772 16.5523 1 16 1H6C4.34315 1 3 2.34315 3 4V18C3 18.5523 3.44772 19 4 19C4.55228 19 5 18.5523 5 18V4C5 3.44772 5.44772 3 6 3Z" fill="#000000"/></svg>
+                </div>
+            </div>
+            <div id="optionsList">
+                <div class="sliderRow">
+                    <label>Length: <span id="lengthDisplay">10</span></label>
+                    <input type="range" min="3" max="50" value="20" id="lengthSlider">
+                </div>
+                <div class="checkRow">
+                    <input type="checkbox" id="inclNumbers" checked>
+                    <label for="inclNumbers">Include Numbers</label>
+                </div>
+                <div class="checkRow">
+                    <input type="checkbox" id="inclSymbols" checked>
+                    <label for="inclSymbols">Include Symbols</label>
+                </div>
+                <div class="checkRow">
+                    <input type="checkbox" id="inclUpper" checked>
+                    <label for="inclUpper">Include Uppercase Letters</label>
+                </div>
+                <div class="checkRow">
+                    <input type="checkbox" id="inclLower" checked>
+                    <label for="inclLower">Include Lowercase Letters</label>
+                </div>
+                <button onclick="generatePassword();" id="generateButton">Generate</button>
+            </div>
+        </div>
+        <script>
+            const lowercase = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
+            const uppercase = ["A","B","C","D","E","F","G","H","I","J","K","L","M","N","O","P","Q","R","S","T","U","V","W","X","Y","Z"];
+            const numbers = ["0","1","2","3","4","5","6","7","8","9"];
+            const symbols = ["!","@","#","$","%","^","&","*","(",")","-","_","=","+","?","<",">"];
+
+            document.querySelector("#lengthSlider").addEventListener("input", function() {
+                document.querySelector("#lengthDisplay").innerText = this.value;
+            });
+
+            function copyPassword() {
+                navigator.clipboard.writeText(document.querySelector("#passwordText").innerText);
+            }
+
+            function generatePassword() {
+                let workingArray = [];
+                if (document.querySelector("#inclNumbers").checked) {
+                    workingArray = workingArray.concat(numbers);
+                }
+                if (document.querySelector("#inclSymbols").checked) {
+                    workingArray = workingArray.concat(symbols);
+                }
+                if (document.querySelector("#inclUpper").checked) {
+                    workingArray = workingArray.concat(uppercase);
+                }
+                if (document.querySelector("#inclLower").checked) {
+                    workingArray = workingArray.concat(lowercase);
+                }
+                if (workingArray.length === 0) {
+                    alert("Please select at least one option");
+                    return;
+                }
+                const length = document.querySelector("#lengthSlider").value;
+                let password = "";
+                for (let i = 0; i < length; i++) {
+                    password += workingArray[Math.floor(Math.random() * workingArray.length)];
+                }
+                document.querySelector("#passwordText").innerText = password;
+            }
+
+            generatePassword();
+        </script>
+    </body>
+</html>
